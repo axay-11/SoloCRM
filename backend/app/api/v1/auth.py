@@ -18,6 +18,7 @@ async def login(payload: LoginRequest, response: Response, auth: AuthServiceDep)
         httponly=True,  # not readable from JavaScript
         samesite="strict",  # never sent on cross-site requests
         secure=settings.cookie_secure,
+        path=settings.cookie_path,
     )
     return user
 
@@ -25,7 +26,7 @@ async def login(payload: LoginRequest, response: Response, auth: AuthServiceDep)
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 async def logout(response: Response, auth: AuthServiceDep, token: SessionToken = None):
     await auth.logout(token)
-    response.delete_cookie(SESSION_COOKIE)
+    response.delete_cookie(SESSION_COOKIE, path=get_settings().cookie_path)
 
 
 @router.get("/me", response_model=UserOut)

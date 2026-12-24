@@ -1,6 +1,7 @@
 import { todayISO } from './lib.js';
 
-const BASE = '/api/v1';
+// Relative to the page, so it follows the app when it is served under a sub-path.
+const BASE = 'api/v1';
 
 function errorMessage(data, status) {
   const detail = data?.detail;
@@ -38,6 +39,7 @@ async function request(path, { method = 'GET', body, params } = {}) {
   const data = await res.json().catch(() => null);
   // A 401 anywhere except the login form itself means we are no longer logged in.
   if (res.status === 401 && path !== '/auth/login') onUnauthorized();
+  if (res.status === 429) throw new Error('Too many attempts. Please wait a minute and try again.');
   if (!res.ok) throw new Error(errorMessage(data, res.status));
   return data;
 }

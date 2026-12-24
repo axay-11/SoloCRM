@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     session_days: int
     # True when serving over HTTPS, so the session cookie is never sent in clear text.
     cookie_secure: bool
+    # Public path the app is served under: "/" or, behind a proxy sub-path, e.g. "/freelancing".
+    cookie_path: str
 
 
 @lru_cache

@@ -74,6 +74,33 @@ browser; until you pick one, the app follows your system setting.
 The server binds to `127.0.0.1`. If you expose it to other machines, put it behind HTTPS and set
 `SOLOCRM_COOKIE_SECURE=true`.
 
+## Deploying with Docker
+
+`Dockerfile` and `docker-compose.yml` run the app and its own MongoDB as one isolated project:
+
+```bash
+cp deploy.env.example .env    # then set MONGO_PASSWORD and SOLOCRM_ADMIN_PASSWORD
+docker compose up -d --build
+```
+
+The app listens on `127.0.0.1:8010` only. Put a reverse proxy with HTTPS in front of it and then set
+`SOLOCRM_COOKIE_SECURE=true`. Data lives in the `solocrm_mongo_data` Docker volume; back it up with
+`docker compose exec db mongodump` (see `docker compose exec db mongodump --help`).
+
+### Automatic deploys
+
+Every push to `main` runs `.github/workflows/deploy.yml`: the backend tests and a frontend build
+first, and only if they pass, a deploy to the server (https://crm.duostack.tech).
+
+The deploy connects with an SSH key (repository secret `DEPLOY_SSH_KEY`) that can only run
+`deploy/solocrm-deploy.sh` on the server. That script pulls the pushed commit into `/opt/solocrm`
+and rebuilds the app container. It never restarts the database container, never removes its
+volume, and never writes to the server's `.env` (which is not in git). If the build fails, the
+running app is left as it is.
+
+A new setting therefore has to be added to `/opt/solocrm/.env` on the server by hand *before* the
+code that needs it is pushed.
+
 ## How it works
 
 - **Contact** — a point of contact at a client: name, company, role, email/phone/profile, source,

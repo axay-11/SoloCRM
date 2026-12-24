@@ -11,6 +11,7 @@ os.environ.update({
     "SOLOCRM_ADMIN_NAME": "Super Admin",
     "SOLOCRM_SESSION_DAYS": "7",
     "SOLOCRM_COOKIE_SECURE": "false",
+    "SOLOCRM_COOKIE_PATH": "/",
 })
 
 import pytest

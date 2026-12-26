@@ -1,4 +1,5 @@
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -12,9 +13,11 @@ from app.core.exceptions import AppError
 from app.repositories.audit_repository import AuditRepository
 from app.repositories.contact_repository import ContactRepository
 from app.repositories.interaction_repository import InteractionRepository
+from app.repositories.reminder_repository import ReminderRepository
 from app.repositories.session_repository import SessionRepository
 from app.repositories.user_repository import UserRepository
 from app.services.audit_service import AuditService
+from app.services.reminder_service import ReminderService
 from app.services.user_service import UserService
 
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
@@ -33,7 +36,18 @@ async def lifespan(app: FastAPI):
     await audit.ensure_indexes()
     await UserService(users, sessions, AuditService(audit)).ensure_super_admin()
     app.state.db = db
+
+    reminder_task = None
+    if settings.reminder_emails_enabled:
+        reminders = ReminderRepository(db)
+        await reminders.ensure_indexes()
+        service = ReminderService(ContactRepository(db), reminders, settings)
+        reminder_task = asyncio.create_task(service.run_forever())
     yield
+    if reminder_task:
+        reminder_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await reminder_task
     await client.close()
 
 

@@ -764,6 +764,33 @@ tbody tr:hover {
   background: var(--gray-soft);
 }
 
+.reminders summary {
+  position: relative;
+  padding: 7px 9px;
+}
+.reminders .menu {
+  width: 270px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+a.menu-item:hover {
+  text-decoration: none;
+}
+.bell-count {
+  position: absolute;
+  top: -1px;
+  right: -3px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
 table.plain tbody tr {
   cursor: default;
 }
@@ -847,6 +874,11 @@ table.audit td {
   }
   .user-name {
     display: none;
+  }
+  .reminders .menu {
+    position: fixed;
+    top: 56px;
+    right: 12px;
   }
   .detail-grid,
   .form-grid {

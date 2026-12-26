@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { api, setUnauthorizedHandler } from './api.js';
 import { ContactForm } from './components/ContactForm.jsx';
 import { PasswordForm } from './components/PasswordForm.jsx';
+import { ReminderBell } from './components/ReminderBell.jsx';
 import { Empty, RoleBadge, ThemeToggle } from './components/ui.jsx';
 import { AuditLog } from './pages/AuditLog.jsx';
 import { ContactDetail } from './pages/ContactDetail.jsx';
@@ -99,6 +100,7 @@ function Shell({ user, onLogout }) {
               + New contact
             </button>
           )}
+          <ReminderBell />
           <ThemeToggle />
           <UserMenu
             user={user}

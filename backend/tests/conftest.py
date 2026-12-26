@@ -12,6 +12,7 @@ os.environ.update({
     "SOLOCRM_SESSION_DAYS": "7",
     "SOLOCRM_COOKIE_SECURE": "false",
     "SOLOCRM_COOKIE_PATH": "/",
+    "SOLOCRM_SMTP_HOST": "",  # never send real email from tests
 })
 
 import pytest

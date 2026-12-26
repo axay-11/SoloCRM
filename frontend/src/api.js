@@ -35,6 +35,8 @@ async function request(path, { method = 'GET', body, params } = {}) {
   } catch {
     throw new Error('Cannot reach the SoloCRM server. Is the backend running?');
   }
+  // Lets the reminder bell refresh after anything is saved.
+  if (res.ok && method !== 'GET') window.dispatchEvent(new Event('solocrm:changed'));
   if (res.status === 204) return null;
   const data = await res.json().catch(() => null);
   // A 401 anywhere except the login form itself means we are no longer logged in.

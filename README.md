@@ -22,7 +22,7 @@ separate `solocrm_test` database.
 Interactive API docs: http://127.0.0.1:8000/docs
 
 All settings live in `backend/.env` (created from `backend/.env.example` by `make install`). Every
-setting is required: the server will not start if one is missing. Edit that file to point at a
+setting except the reminder emails is required: the server will not start if one is missing. Edit that file to point at a
 different MongoDB or database name, then restart.
 
 ## Logging in and users
@@ -65,6 +65,15 @@ user, kind of activity and date. It records:
 - interactions logged, edited and deleted, including the contact status / follow-up they changed.
 
 Passwords are never written to the log. Entries cannot be edited or deleted from the app.
+
+### Reminders
+
+- **In the app:** the bell in the top bar counts follow-ups that are overdue, due today or due
+  tomorrow, and lists them.
+- **By email (optional):** the day before a follow-up is due, one email lists everyone to get back
+  to. It goes out from 9:00 India time; follow-ups scheduled later that day are emailed within about
+  10 minutes. Fill in the `SOLOCRM_SMTP_*` and `SOLOCRM_REMINDER_*` settings (see
+  `backend/.env.example`) and restart to turn it on. Failed emails are retried.
 
 ### Theme
 
